@@ -223,7 +223,7 @@
     <string name="about_auto_update">Automatic check</string>
     <string name="about_check_update">Check for updates</string>
     <string name="about_version_history">Version History</string>
-    <string name="about_changelog">v1.0 (1) — Initial release:\n• 5 configurable gestures for notch, Touch Bar, or virtual cutout.\n• Real-time visual calibration with foldable support.\n• Full action catalog, minimized app drawer with Icon Packs, automation, and offline QR scanner.\n• 4 themes (Dark, Light, AMOLED, Liquid Glass) and PT, EN, ES languages.\n• 100%% free, ad-free, and zero telemetry.</string>
+    <string name="about_changelog">v1.0.1 (2) — About screen refinements:\n• Updated About screen layout to match the official AMSI72 visual standard.\n• Applied the official circular AMSI72 logo in the footer.\n\nv1.0 (1) — Initial release:\n• 5 configurable gestures for notch, Touch Bar, or virtual cutout.\n• Real-time visual calibration with foldable support.\n• Full action catalog, minimized app drawer with Icon Packs, automation, and offline QR scanner.\n• 4 themes (Dark, Light, AMOLED, Liquid Glass) and PT, EN, ES languages.\n• 100%% free, ad-free, and zero telemetry.</string>
     <string name="about_made_with">Made with ❤️ for the community by</string>
     <string name="about_developer">AMSI72</string>
     <string name="about_copyright">© 2026 Amsi72.</string>
