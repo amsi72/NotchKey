@@ -16,7 +16,6 @@ import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -36,6 +35,7 @@ import com.notchkey.app.R
 import com.notchkey.app.data.model.DrawerAppItem
 import com.notchkey.app.ui.components.NotchBackTopBar
 import com.notchkey.app.ui.theme.NotchCardSurface
+import com.notchkey.app.ui.theme.notchOutlinedTextFieldColors
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -74,6 +74,7 @@ fun AppSelectorScreen(
 
     Scaffold(
         containerColor = Color.Transparent,
+        contentColor = MaterialTheme.colorScheme.onBackground,
         topBar = {
             NotchBackTopBar(
                 title = stringResource(R.string.app_selector_title),
@@ -104,15 +105,7 @@ fun AppSelectorScreen(
                     )
                 },
                 singleLine = true,
-                colors = OutlinedTextFieldDefaults.colors(
-                    focusedTextColor = MaterialTheme.colorScheme.onSurface,
-                    unfocusedTextColor = MaterialTheme.colorScheme.onSurface,
-                    focusedContainerColor = MaterialTheme.colorScheme.surface,
-                    unfocusedContainerColor = MaterialTheme.colorScheme.surface,
-                    focusedBorderColor = MaterialTheme.colorScheme.primary,
-                    unfocusedBorderColor = MaterialTheme.colorScheme.outline,
-                    cursorColor = MaterialTheme.colorScheme.primary
-                ),
+                colors = notchOutlinedTextFieldColors(),
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(vertical = 8.dp)

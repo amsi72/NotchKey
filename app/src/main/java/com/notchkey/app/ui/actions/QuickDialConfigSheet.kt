@@ -1,5 +1,6 @@
 package com.notchkey.app.ui.actions
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -22,6 +23,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.notchkey.app.R
+import com.notchkey.app.ui.theme.notchOutlinedButtonColors
+import com.notchkey.app.ui.theme.notchOutlinedTextFieldColors
+import com.notchkey.app.ui.theme.notchPrimaryButtonColors
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -32,7 +36,11 @@ fun QuickDialConfigSheet(
 ) {
     var number by remember { mutableStateOf(initialValue) }
 
-    ModalBottomSheet(onDismissRequest = onDismiss) {
+    ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+        contentColor = MaterialTheme.colorScheme.onSurface
+    ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -42,13 +50,15 @@ fun QuickDialConfigSheet(
             Text(
                 text = stringResource(R.string.quick_dial_title),
                 style = MaterialTheme.typography.titleLarge,
-                fontWeight = FontWeight.Bold
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onSurface
             )
             OutlinedTextField(
                 value = number,
                 onValueChange = { number = it },
                 label = { Text(stringResource(R.string.quick_dial_hint)) },
                 singleLine = true,
+                colors = notchOutlinedTextFieldColors(),
                 modifier = Modifier.fillMaxWidth()
             )
             Row(
@@ -59,12 +69,15 @@ fun QuickDialConfigSheet(
             ) {
                 OutlinedButton(
                     onClick = onDismiss,
+                    colors = notchOutlinedButtonColors(),
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
                     modifier = Modifier.weight(1f)
                 ) {
                     Text(stringResource(R.string.cancel))
                 }
                 Button(
                     onClick = { onSave(number.trim()) },
+                    colors = notchPrimaryButtonColors(),
                     modifier = Modifier.weight(1f)
                 ) {
                     Text(stringResource(R.string.save))

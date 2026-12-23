@@ -43,6 +43,7 @@ import com.notchkey.app.ui.components.NotchBackTopBar
 import com.notchkey.app.ui.theme.NotchCardSurface
 import com.notchkey.app.ui.theme.StatusActiveGreen
 import com.notchkey.app.ui.theme.StatusPendingAmber
+import com.notchkey.app.ui.theme.notchPrimaryButtonColors
 
 @Composable
 fun PermissionsScreen(onBack: () -> Unit) {
@@ -67,6 +68,7 @@ fun PermissionsScreen(onBack: () -> Unit) {
 
     Scaffold(
         containerColor = Color.Transparent,
+        contentColor = MaterialTheme.colorScheme.onBackground,
         topBar = {
             NotchBackTopBar(
                 title = stringResource(R.string.permissions_title),
@@ -155,7 +157,8 @@ private fun PermissionItemCard(
                 Text(
                     text = title,
                     style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.SemiBold
+                    fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.onSurface
                 )
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
@@ -171,7 +174,10 @@ private fun PermissionItemCard(
                 )
             }
             if (!granted) {
-                Button(onClick = onConfigure) {
+                Button(
+                    onClick = onConfigure,
+                    colors = notchPrimaryButtonColors()
+                ) {
                     Text(text = stringResource(R.string.perm_open_settings))
                 }
             }

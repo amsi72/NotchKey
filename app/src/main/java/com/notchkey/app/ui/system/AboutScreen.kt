@@ -28,12 +28,12 @@ import androidx.compose.material.icons.rounded.ExpandLess
 import androidx.compose.material.icons.rounded.ExpandMore
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Switch
-import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -58,6 +58,8 @@ import com.notchkey.app.R
 import com.notchkey.app.engine.ReleaseInfo
 import com.notchkey.app.engine.UpdateChecker
 import com.notchkey.app.ui.components.NotchCloseOnlyTopBar
+import com.notchkey.app.ui.theme.notchPrimaryButtonColors
+import com.notchkey.app.ui.theme.notchSwitchColors
 import kotlinx.coroutines.launch
 
 private const val GITHUB_URL = "https://github.com/amsi72/NotchKey"
@@ -81,6 +83,7 @@ fun AboutScreen(
 
     Scaffold(
         containerColor = Color.Transparent,
+        contentColor = MaterialTheme.colorScheme.onBackground,
         topBar = {
             NotchCloseOnlyTopBar(
                 title = stringResource(R.string.about_title),
@@ -170,10 +173,7 @@ fun AboutScreen(
                 Switch(
                     checked = autoUpdateEnabled,
                     onCheckedChange = onToggleAutoUpdate,
-                    colors = SwitchDefaults.colors(
-                        checkedThumbColor = Color.White,
-                        checkedTrackColor = MaterialTheme.colorScheme.primary
-                    )
+                    colors = notchSwitchColors()
                 )
             }
 
@@ -296,15 +296,25 @@ fun AboutScreen(
     if (release != null) {
         AlertDialog(
             onDismissRequest = { availableRelease = null },
-            title = { Text(stringResource(R.string.update_available_title, release.versionName)) },
+            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+            titleContentColor = MaterialTheme.colorScheme.onSurface,
+            textContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+            title = {
+                Text(
+                    text = stringResource(R.string.update_available_title, release.versionName),
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+            },
             text = {
                 Text(
                     text = release.changelog.ifBlank { stringResource(R.string.update_download_install) },
-                    style = MaterialTheme.typography.bodyMedium
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             },
             confirmButton = {
                 Button(
+                    colors = notchPrimaryButtonColors(),
                     onClick = {
                         val apkUrl = release.downloadUrl
                         availableRelease = null
@@ -353,6 +363,9 @@ fun AboutScreen(
             },
             dismissButton = {
                 TextButton(
+                    colors = ButtonDefaults.textButtonColors(
+                        contentColor = MaterialTheme.colorScheme.primary
+                    ),
                     onClick = {
                         val url = release.releasePageUrl
                         availableRelease = null

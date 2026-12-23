@@ -1,5 +1,6 @@
 package com.notchkey.app.ui.actions
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -22,6 +23,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.notchkey.app.R
+import com.notchkey.app.ui.theme.notchOutlinedButtonColors
+import com.notchkey.app.ui.theme.notchOutlinedTextFieldColors
+import com.notchkey.app.ui.theme.notchPrimaryButtonColors
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -34,7 +38,11 @@ fun AutomationConfigSheet(
     var actionName by remember { mutableStateOf(initialAction.ifBlank { "com.notchkey.TRIGGER" }) }
     var targetPackage by remember { mutableStateOf(initialPackage) }
 
-    ModalBottomSheet(onDismissRequest = onDismiss) {
+    ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+        contentColor = MaterialTheme.colorScheme.onSurface
+    ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -44,7 +52,8 @@ fun AutomationConfigSheet(
             Text(
                 text = stringResource(R.string.automation_title),
                 style = MaterialTheme.typography.titleLarge,
-                fontWeight = FontWeight.Bold
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onSurface
             )
             Text(
                 text = stringResource(R.string.automation_desc),
@@ -56,6 +65,7 @@ fun AutomationConfigSheet(
                 onValueChange = { actionName = it },
                 label = { Text(stringResource(R.string.automation_action_hint)) },
                 singleLine = true,
+                colors = notchOutlinedTextFieldColors(),
                 modifier = Modifier.fillMaxWidth()
             )
             OutlinedTextField(
@@ -63,6 +73,7 @@ fun AutomationConfigSheet(
                 onValueChange = { targetPackage = it },
                 label = { Text(stringResource(R.string.automation_package_hint)) },
                 singleLine = true,
+                colors = notchOutlinedTextFieldColors(),
                 modifier = Modifier.fillMaxWidth()
             )
             Row(
@@ -73,12 +84,15 @@ fun AutomationConfigSheet(
             ) {
                 OutlinedButton(
                     onClick = onDismiss,
+                    colors = notchOutlinedButtonColors(),
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
                     modifier = Modifier.weight(1f)
                 ) {
                     Text(stringResource(R.string.cancel))
                 }
                 Button(
                     onClick = { onSave(actionName.trim(), targetPackage.trim()) },
+                    colors = notchPrimaryButtonColors(),
                     modifier = Modifier.weight(1f)
                 ) {
                     Text(stringResource(R.string.save))

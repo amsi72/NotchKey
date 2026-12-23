@@ -18,6 +18,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -46,6 +47,8 @@ import com.notchkey.app.ui.components.NotchBackTopBar
 import com.notchkey.app.ui.components.actionIcon
 import com.notchkey.app.ui.components.categoryAccentColor
 import com.notchkey.app.ui.theme.NotchCardSurface
+import com.notchkey.app.ui.theme.notchFilterChipColors
+import com.notchkey.app.ui.theme.notchOutlinedTextFieldColors
 
 @Composable
 fun ActionPickerScreen(
@@ -81,6 +84,7 @@ fun ActionPickerScreen(
 
     Scaffold(
         containerColor = Color.Transparent,
+        contentColor = MaterialTheme.colorScheme.onBackground,
         topBar = {
             NotchBackTopBar(
                 title = "${stringResource(R.string.action_picker_title)} • ${stringResource(gesture.labelRes)}",
@@ -96,9 +100,21 @@ fun ActionPickerScreen(
             OutlinedTextField(
                 value = query,
                 onValueChange = { query = it },
-                placeholder = { Text(stringResource(R.string.search_placeholder)) },
-                leadingIcon = { Icon(Icons.Rounded.Search, contentDescription = null) },
+                placeholder = {
+                    Text(
+                        text = stringResource(R.string.search_placeholder),
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                },
+                leadingIcon = {
+                    Icon(
+                        imageVector = Icons.Rounded.Search,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.primary
+                    )
+                },
                 singleLine = true,
+                colors = notchOutlinedTextFieldColors(),
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 16.dp, vertical = 6.dp)
@@ -109,16 +125,32 @@ fun ActionPickerScreen(
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 item {
+                    val allSelected = selectedCategory == null
                     FilterChip(
-                        selected = selectedCategory == null,
+                        selected = allSelected,
                         onClick = { selectedCategory = null },
+                        colors = notchFilterChipColors(),
+                        border = FilterChipDefaults.filterChipBorder(
+                            enabled = true,
+                            selected = allSelected,
+                            borderColor = MaterialTheme.colorScheme.outline,
+                            selectedBorderColor = MaterialTheme.colorScheme.primary
+                        ),
                         label = { Text(stringResource(R.string.cat_all)) }
                     )
                 }
                 items(ActionCategory.entries) { category ->
+                    val catSelected = selectedCategory == category
                     FilterChip(
-                        selected = selectedCategory == category,
+                        selected = catSelected,
                         onClick = { selectedCategory = category },
+                        colors = notchFilterChipColors(),
+                        border = FilterChipDefaults.filterChipBorder(
+                            enabled = true,
+                            selected = catSelected,
+                            borderColor = MaterialTheme.colorScheme.outline,
+                            selectedBorderColor = MaterialTheme.colorScheme.primary
+                        ),
                         label = { Text(stringResource(category.labelRes)) }
                     )
                 }
@@ -180,6 +212,7 @@ fun ActionPickerScreen(
                                     text = stringResource(action.titleRes),
                                     style = MaterialTheme.typography.titleMedium,
                                     fontWeight = FontWeight.SemiBold,
+                                    color = MaterialTheme.colorScheme.onSurface,
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis
                                 )

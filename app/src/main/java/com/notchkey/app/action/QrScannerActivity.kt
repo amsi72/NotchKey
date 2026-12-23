@@ -243,7 +243,10 @@ class QrScannerActivity : ComponentActivity() {
                         .align(Alignment.BottomCenter)
                         .fillMaxWidth()
                         .padding(16.dp),
-                    colors = CardDefaults.cardColors(containerColor = Color(0xFF161E2E)),
+                    colors = CardDefaults.cardColors(
+                        containerColor = Color(0xFF161E2E),
+                        contentColor = Color.White
+                    ),
                     shape = RoundedCornerShape(20.dp)
                 ) {
                     Column(modifier = Modifier.padding(18.dp)) {
@@ -270,6 +273,7 @@ class QrScannerActivity : ComponentActivity() {
                             if (looksLikeUrl) {
                                 Button(
                                     onClick = { onOpenLink(scannedValue) },
+                                    colors = com.notchkey.app.ui.theme.notchPrimaryButtonColors(),
                                     modifier = Modifier.weight(1f)
                                 ) {
                                     Text(text = stringResource(R.string.qr_open_link))
@@ -277,12 +281,16 @@ class QrScannerActivity : ComponentActivity() {
                             }
                             OutlinedButton(
                                 onClick = { onCopy(scannedValue) },
+                                colors = com.notchkey.app.ui.theme.notchOutlinedButtonColors(),
+                                border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
                                 modifier = Modifier.weight(1f)
                             ) {
                                 Text(text = stringResource(R.string.qr_copy))
                             }
                             OutlinedButton(
                                 onClick = { onShare(scannedValue) },
+                                colors = com.notchkey.app.ui.theme.notchOutlinedButtonColors(),
+                                border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
                                 modifier = Modifier.weight(1f)
                             ) {
                                 Text(text = stringResource(R.string.qr_share))
@@ -291,6 +299,8 @@ class QrScannerActivity : ComponentActivity() {
                         Spacer(modifier = Modifier.height(8.dp))
                         OutlinedButton(
                             onClick = onScanAgain,
+                            colors = com.notchkey.app.ui.theme.notchOutlinedButtonColors(),
+                            border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
                             modifier = Modifier.fillMaxWidth()
                         ) {
                             Text(text = stringResource(R.string.qr_scan_again))

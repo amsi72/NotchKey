@@ -54,6 +54,7 @@ import com.notchkey.app.R
 import com.notchkey.app.ui.components.NotchCloseOnlyTopBar
 import com.notchkey.app.ui.theme.NotchCardSurface
 import com.notchkey.app.ui.theme.StatusActiveGreen
+import com.notchkey.app.ui.theme.notchPrimaryButtonColors
 import kotlinx.coroutines.delay
 
 private const val PIX_KEY = "a21d6cf3-78a3-4f8c-9244-1500319cc4fa"
@@ -80,6 +81,7 @@ fun SupportScreen(onClose: () -> Unit) {
 
     Scaffold(
         containerColor = Color.Transparent,
+        contentColor = MaterialTheme.colorScheme.onBackground,
         topBar = {
             NotchCloseOnlyTopBar(
                 title = stringResource(R.string.support_title),
@@ -122,6 +124,7 @@ fun SupportScreen(onClose: () -> Unit) {
                         text = stringResource(R.string.support_hero_title),
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onSurface,
                         textAlign = TextAlign.Center
                     )
                     Text(
@@ -154,7 +157,8 @@ fun SupportScreen(onClose: () -> Unit) {
                         Text(
                             text = stringResource(R.string.support_pix_title),
                             style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.Bold
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onSurface
                         )
                     }
 
@@ -180,7 +184,8 @@ fun SupportScreen(onClose: () -> Unit) {
                             Text(
                                 text = PIX_KEY,
                                 fontFamily = FontFamily.Monospace,
-                                style = MaterialTheme.typography.bodyMedium
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurface
                             )
                         }
                         IconButton(onClick = { copyPixKey() }) {
@@ -196,7 +201,8 @@ fun SupportScreen(onClose: () -> Unit) {
                         onClick = { copyPixKey() },
                         modifier = Modifier.fillMaxWidth(),
                         colors = ButtonDefaults.buttonColors(
-                            containerColor = if (copiedFeedback) StatusActiveGreen else MaterialTheme.colorScheme.primary
+                            containerColor = if (copiedFeedback) StatusActiveGreen else MaterialTheme.colorScheme.primary,
+                            contentColor = Color.White
                         )
                     ) {
                         Text(
@@ -229,7 +235,8 @@ fun SupportScreen(onClose: () -> Unit) {
                         Text(
                             text = stringResource(R.string.support_mp_title),
                             style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.Bold
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onSurface
                         )
                     }
 
@@ -246,6 +253,7 @@ fun SupportScreen(onClose: () -> Unit) {
                             }
                             runCatching { context.startActivity(intent) }
                         },
+                        colors = notchPrimaryButtonColors(),
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         Text(text = stringResource(R.string.support_mp_btn))

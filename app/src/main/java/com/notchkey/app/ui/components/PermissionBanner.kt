@@ -63,7 +63,10 @@ fun ServiceStatusHeader(
         if (!isActive) {
             Button(
                 onClick = onEnableClick,
-                colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = MaterialTheme.colorScheme.primary,
+                    contentColor = MaterialTheme.colorScheme.onPrimary
+                )
             ) {
                 Text(text = stringResource(R.string.enable_service))
             }

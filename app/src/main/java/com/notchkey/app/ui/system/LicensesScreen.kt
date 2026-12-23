@@ -33,6 +33,7 @@ fun LicensesScreen(onBack: () -> Unit) {
 
     Scaffold(
         containerColor = Color.Transparent,
+        contentColor = MaterialTheme.colorScheme.onBackground,
         topBar = {
             NotchBackTopBar(
                 title = stringResource(R.string.menu_licenses),
@@ -54,7 +55,8 @@ fun LicensesScreen(onBack: () -> Unit) {
                         Text(
                             text = name,
                             style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.SemiBold
+                            fontWeight = FontWeight.SemiBold,
+                            color = MaterialTheme.colorScheme.onSurface
                         )
                         Text(
                             text = license,

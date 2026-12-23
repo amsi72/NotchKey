@@ -1,5 +1,6 @@
 package com.notchkey.app.ui.calibrate
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -16,6 +17,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.Remove
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -37,6 +39,10 @@ import com.notchkey.app.data.model.TouchAreaConfig
 import com.notchkey.app.data.model.TouchAreaMode
 import com.notchkey.app.ui.components.NotchBackTopBar
 import com.notchkey.app.ui.theme.NotchCardSurface
+import com.notchkey.app.ui.theme.notchFilterChipColors
+import com.notchkey.app.ui.theme.notchOutlinedButtonColors
+import com.notchkey.app.ui.theme.notchSliderColors
+import com.notchkey.app.ui.theme.notchSwitchColors
 import kotlin.math.roundToInt
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -56,6 +62,7 @@ fun TouchAreaAdjustScreen(
 
     Scaffold(
         containerColor = Color.Transparent,
+        contentColor = MaterialTheme.colorScheme.onBackground,
         topBar = {
             NotchBackTopBar(
                 title = stringResource(R.string.calibrate_title),
@@ -79,42 +86,83 @@ fun TouchAreaAdjustScreen(
                     Text(
                         text = stringResource(R.string.calibrate_presets),
                         style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.SemiBold
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.primary
                     )
                     FlowRow(
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                         verticalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
+                        val waterdropSelected = config.mode == TouchAreaMode.NOTCH && config.widthDp == 72 && config.heightDp == 36
                         FilterChip(
-                            selected = config.mode == TouchAreaMode.NOTCH && config.widthDp == 72 && config.heightDp == 36,
+                            selected = waterdropSelected,
+                            colors = notchFilterChipColors(),
+                            border = FilterChipDefaults.filterChipBorder(
+                                enabled = true,
+                                selected = waterdropSelected,
+                                borderColor = MaterialTheme.colorScheme.outline,
+                                selectedBorderColor = MaterialTheme.colorScheme.primary
+                            ),
                             onClick = {
                                 onUpdateConfig(config.copy(mode = TouchAreaMode.NOTCH, offsetX = 0, offsetY = 0, widthDp = 72, heightDp = 36))
                             },
                             label = { Text(stringResource(R.string.preset_waterdrop)) }
                         )
+                        val punchSelected = config.mode == TouchAreaMode.NOTCH && config.widthDp == 52 && config.heightDp == 36
                         FilterChip(
-                            selected = config.mode == TouchAreaMode.NOTCH && config.widthDp == 52 && config.heightDp == 36,
+                            selected = punchSelected,
+                            colors = notchFilterChipColors(),
+                            border = FilterChipDefaults.filterChipBorder(
+                                enabled = true,
+                                selected = punchSelected,
+                                borderColor = MaterialTheme.colorScheme.outline,
+                                selectedBorderColor = MaterialTheme.colorScheme.primary
+                            ),
                             onClick = {
                                 onUpdateConfig(config.copy(mode = TouchAreaMode.NOTCH, offsetX = 0, offsetY = 0, widthDp = 52, heightDp = 36))
                             },
                             label = { Text(stringResource(R.string.preset_punch_hole)) }
                         )
+                        val pillSelected = config.mode == TouchAreaMode.NOTCH && config.widthDp == 124 && config.heightDp == 38
                         FilterChip(
-                            selected = config.mode == TouchAreaMode.NOTCH && config.widthDp == 124 && config.heightDp == 38,
+                            selected = pillSelected,
+                            colors = notchFilterChipColors(),
+                            border = FilterChipDefaults.filterChipBorder(
+                                enabled = true,
+                                selected = pillSelected,
+                                borderColor = MaterialTheme.colorScheme.outline,
+                                selectedBorderColor = MaterialTheme.colorScheme.primary
+                            ),
                             onClick = {
                                 onUpdateConfig(config.copy(mode = TouchAreaMode.NOTCH, offsetX = 0, offsetY = 0, widthDp = 124, heightDp = 38))
                             },
                             label = { Text(stringResource(R.string.preset_pill)) }
                         )
+                        val touchBarSelected = config.mode == TouchAreaMode.TOUCH_BAR
                         FilterChip(
-                            selected = config.mode == TouchAreaMode.TOUCH_BAR,
+                            selected = touchBarSelected,
+                            colors = notchFilterChipColors(),
+                            border = FilterChipDefaults.filterChipBorder(
+                                enabled = true,
+                                selected = touchBarSelected,
+                                borderColor = MaterialTheme.colorScheme.outline,
+                                selectedBorderColor = MaterialTheme.colorScheme.primary
+                            ),
                             onClick = {
                                 onUpdateConfig(config.copy(mode = TouchAreaMode.TOUCH_BAR, offsetX = 0, offsetY = 0, widthDp = 360, heightDp = 36))
                             },
                             label = { Text(stringResource(R.string.preset_touch_bar)) }
                         )
+                        val virtualSelected = config.mode == TouchAreaMode.VIRTUAL_HOLE
                         FilterChip(
-                            selected = config.mode == TouchAreaMode.VIRTUAL_HOLE,
+                            selected = virtualSelected,
+                            colors = notchFilterChipColors(),
+                            border = FilterChipDefaults.filterChipBorder(
+                                enabled = true,
+                                selected = virtualSelected,
+                                borderColor = MaterialTheme.colorScheme.outline,
+                                selectedBorderColor = MaterialTheme.colorScheme.primary
+                            ),
                             onClick = {
                                 onUpdateConfig(config.copy(mode = TouchAreaMode.VIRTUAL_HOLE, offsetX = 0, offsetY = 20, widthDp = 64, heightDp = 40))
                             },
@@ -168,11 +216,13 @@ fun TouchAreaAdjustScreen(
                         Text(
                             text = stringResource(R.string.calibrate_highlight),
                             style = MaterialTheme.typography.bodyLarge,
+                            color = MaterialTheme.colorScheme.onSurface,
                             modifier = Modifier.weight(1f)
                         )
                         Switch(
                             checked = config.showHighlight,
-                            onCheckedChange = { onSetHighlight(it) }
+                            onCheckedChange = { onSetHighlight(it) },
+                            colors = notchSwitchColors()
                         )
                     }
 
@@ -197,6 +247,8 @@ fun TouchAreaAdjustScreen(
                         )
                     )
                 },
+                colors = notchOutlinedButtonColors(),
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Text(text = stringResource(R.string.reset))
@@ -219,23 +271,33 @@ private fun FineSliderRow(
         Text(
             text = label,
             style = MaterialTheme.typography.bodyMedium,
-            fontWeight = FontWeight.Medium
+            fontWeight = FontWeight.Medium,
+            color = MaterialTheme.colorScheme.onSurface
         )
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically
         ) {
             IconButton(onClick = { onValueChange((value - step).coerceIn(range.first, range.last)) }) {
-                Icon(Icons.Rounded.Remove, contentDescription = null)
+                Icon(
+                    imageVector = Icons.Rounded.Remove,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onSurface
+                )
             }
             Slider(
                 value = value.toFloat().coerceIn(range.first.toFloat(), range.last.toFloat()),
                 onValueChange = { onValueChange(it.roundToInt().coerceIn(range.first, range.last)) },
                 valueRange = range.first.toFloat()..range.last.toFloat(),
+                colors = notchSliderColors(),
                 modifier = Modifier.weight(1f)
             )
             IconButton(onClick = { onValueChange((value + step).coerceIn(range.first, range.last)) }) {
-                Icon(Icons.Rounded.Add, contentDescription = null)
+                Icon(
+                    imageVector = Icons.Rounded.Add,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onSurface
+                )
             }
         }
     }

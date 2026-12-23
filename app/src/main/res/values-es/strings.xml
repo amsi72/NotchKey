@@ -223,7 +223,7 @@
     <string name="about_auto_update">Comprobación automática</string>
     <string name="about_check_update">Buscar actualización</string>
     <string name="about_version_history">Historial de Versiones</string>
-    <string name="about_changelog">v1.0 — Gestos en el recorte, calibración, cajón minimizado, QR sin conexión y 4 temas (PT/EN/ES).</string>
+    <string name="about_changelog">v1.0 (8) — Corrección de contraste y colores en textos, botones, chips, campos y menús en los 4 temas.\nv1.0 — Gestos en el recorte, calibración, cajón minimizado, QR sin conexión y 4 temas (PT/EN/ES).</string>
     <string name="about_made_with">Hecho con ❤️ para la comunidad por</string>
     <string name="about_developer">AMSI72</string>
     <string name="about_copyright">© 2026 Amsi72.</string>

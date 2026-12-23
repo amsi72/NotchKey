@@ -3,6 +3,7 @@ package com.notchkey.app.ui.settings
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -14,14 +15,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.RadioButton
-import androidx.compose.material3.RadioButtonDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Switch
-import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
@@ -38,6 +36,10 @@ import com.notchkey.app.data.model.AppThemeMode
 import com.notchkey.app.data.prefs.NotchKeySettings
 import com.notchkey.app.ui.components.NotchBackTopBar
 import com.notchkey.app.ui.theme.NotchCardSurface
+import com.notchkey.app.ui.theme.notchOutlinedButtonColors
+import com.notchkey.app.ui.theme.notchPrimaryButtonColors
+import com.notchkey.app.ui.theme.notchRadioButtonColors
+import com.notchkey.app.ui.theme.notchSwitchColors
 import kotlinx.coroutines.launch
 
 @Composable
@@ -79,6 +81,7 @@ fun SettingsScreen(
 
     Scaffold(
         containerColor = Color.Transparent,
+        contentColor = MaterialTheme.colorScheme.onBackground,
         topBar = {
             NotchBackTopBar(
                 title = stringResource(R.string.settings_title),
@@ -115,10 +118,7 @@ fun SettingsScreen(
                             RadioButton(
                                 selected = selected,
                                 onClick = { onSelectTheme(mode) },
-                                colors = RadioButtonDefaults.colors(
-                                    selectedColor = MaterialTheme.colorScheme.primary,
-                                    unselectedColor = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
+                                colors = notchRadioButtonColors()
                             )
                             Text(
                                 text = stringResource(mode.labelRes),
@@ -183,19 +183,15 @@ fun SettingsScreen(
                     )
                     Button(
                         onClick = { exportLauncher.launch("notchkey-backup.json") },
-                        colors = ButtonDefaults.buttonColors(
-                            containerColor = MaterialTheme.colorScheme.primary,
-                            contentColor = MaterialTheme.colorScheme.onPrimary
-                        ),
+                        colors = notchPrimaryButtonColors(),
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         Text(text = stringResource(R.string.backup_export))
                     }
                     OutlinedButton(
                         onClick = { importLauncher.launch(arrayOf("application/json", "*/*")) },
-                        colors = ButtonDefaults.outlinedButtonColors(
-                            contentColor = MaterialTheme.colorScheme.onSurface
-                        ),
+                        colors = notchOutlinedButtonColors(),
+                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         Text(text = stringResource(R.string.backup_import))
@@ -236,12 +232,7 @@ private fun SettingsSwitchRow(
         Switch(
             checked = checked,
             onCheckedChange = onCheckedChange,
-            colors = SwitchDefaults.colors(
-                checkedThumbColor = Color.White,
-                checkedTrackColor = MaterialTheme.colorScheme.primary,
-                uncheckedThumbColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                uncheckedTrackColor = MaterialTheme.colorScheme.surfaceVariant
-            )
+            colors = notchSwitchColors()
         )
     }
 }

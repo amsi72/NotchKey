@@ -83,16 +83,34 @@ fun actionIcon(action: NotchAction): ImageVector = when (action) {
     NotchAction.LOCK_SCREEN -> Icons.Rounded.Lock
 }
 
-fun categoryAccentColor(category: ActionCategory): Color = when (category) {
-    ActionCategory.DEFAULT -> Color(0xFF3B82F6)
-    ActionCategory.EXCLUSIVE -> Color(0xFF8B5CF6)
-    ActionCategory.ACTIONS -> Color(0xFFF59E0B)
-    ActionCategory.COMMUNICATION -> Color(0xFF10B981)
-    ActionCategory.ACCESS -> Color(0xFF06B6D4)
-    ActionCategory.MODES -> Color(0xFFEC4899)
-    ActionCategory.TOOLS -> Color(0xFF6366F1)
-    ActionCategory.MEDIA -> Color(0xFFF43F5E)
-    ActionCategory.SYSTEM -> Color(0xFF64748B)
+@Composable
+fun categoryAccentColor(category: ActionCategory): Color {
+    val isLight = com.notchkey.app.ui.theme.LocalAppThemeMode.current == com.notchkey.app.data.model.AppThemeMode.LIGHT
+    return if (isLight) {
+        when (category) {
+            ActionCategory.DEFAULT -> Color(0xFF2563EB)
+            ActionCategory.EXCLUSIVE -> Color(0xFF7C3AED)
+            ActionCategory.ACTIONS -> Color(0xFFD97706)
+            ActionCategory.COMMUNICATION -> Color(0xFF059669)
+            ActionCategory.ACCESS -> Color(0xFF0891B2)
+            ActionCategory.MODES -> Color(0xFFDB2777)
+            ActionCategory.TOOLS -> Color(0xFF4F46E5)
+            ActionCategory.MEDIA -> Color(0xFFE11D48)
+            ActionCategory.SYSTEM -> Color(0xFF475569)
+        }
+    } else {
+        when (category) {
+            ActionCategory.DEFAULT -> Color(0xFF60A5FA)
+            ActionCategory.EXCLUSIVE -> Color(0xFFA78BFA)
+            ActionCategory.ACTIONS -> Color(0xFFFBBF24)
+            ActionCategory.COMMUNICATION -> Color(0xFF34D399)
+            ActionCategory.ACCESS -> Color(0xFF22D3EE)
+            ActionCategory.MODES -> Color(0xFFF472B6)
+            ActionCategory.TOOLS -> Color(0xFF818CF8)
+            ActionCategory.MEDIA -> Color(0xFFFB7185)
+            ActionCategory.SYSTEM -> Color(0xFF94A3B8)
+        }
+    }
 }
 
 @Composable

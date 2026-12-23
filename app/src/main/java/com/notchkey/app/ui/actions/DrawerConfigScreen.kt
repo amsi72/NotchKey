@@ -38,6 +38,10 @@ import com.notchkey.app.data.icons.IconPackManager
 import com.notchkey.app.data.model.DrawerConfig
 import com.notchkey.app.ui.components.NotchBackTopBar
 import com.notchkey.app.ui.theme.NotchCardSurface
+import com.notchkey.app.ui.theme.StatusDangerRed
+import com.notchkey.app.ui.theme.notchPrimaryButtonColors
+import com.notchkey.app.ui.theme.notchRadioButtonColors
+import com.notchkey.app.ui.theme.notchSliderColors
 import kotlin.math.roundToInt
 
 @Composable
@@ -53,6 +57,7 @@ fun DrawerConfigScreen(
 
     Scaffold(
         containerColor = Color.Transparent,
+        contentColor = MaterialTheme.colorScheme.onBackground,
         topBar = {
             NotchBackTopBar(
                 title = stringResource(R.string.drawer_config_title),
@@ -76,14 +81,16 @@ fun DrawerConfigScreen(
                         Text(
                             text = stringResource(R.string.drawer_icon_size, config.iconSizeDp),
                             style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.SemiBold
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.primary
                         )
                         Slider(
                             value = config.iconSizeDp.toFloat(),
                             onValueChange = {
                                 onUpdateConfig(config.copy(iconSizeDp = it.roundToInt().coerceIn(32, 64)))
                             },
-                            valueRange = 32f..64f
+                            valueRange = 32f..64f,
+                            colors = notchSliderColors()
                         )
                     }
                 }
@@ -98,7 +105,8 @@ fun DrawerConfigScreen(
                         Text(
                             text = stringResource(R.string.drawer_icon_pack),
                             style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.SemiBold
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.primary
                         )
                         Row(
                             modifier = Modifier.fillMaxWidth(),
@@ -106,10 +114,12 @@ fun DrawerConfigScreen(
                         ) {
                             RadioButton(
                                 selected = config.iconPackPackage.isBlank(),
+                                colors = notchRadioButtonColors(),
                                 onClick = { onUpdateConfig(config.copy(iconPackPackage = "")) }
                             )
                             Text(
                                 text = stringResource(R.string.drawer_icon_pack_system),
+                                color = MaterialTheme.colorScheme.onSurface,
                                 modifier = Modifier.padding(start = 8.dp)
                             )
                         }
@@ -120,10 +130,12 @@ fun DrawerConfigScreen(
                             ) {
                                 RadioButton(
                                     selected = config.iconPackPackage == pack.packageName,
+                                    colors = notchRadioButtonColors(),
                                     onClick = { onUpdateConfig(config.copy(iconPackPackage = pack.packageName)) }
                                 )
                                 Text(
                                     text = pack.label,
+                                    color = MaterialTheme.colorScheme.onSurface,
                                     modifier = Modifier.padding(start = 8.dp)
                                 )
                             }
@@ -141,9 +153,13 @@ fun DrawerConfigScreen(
                     Text(
                         text = stringResource(R.string.drawer_selected_apps, config.packages.size),
                         style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onBackground
                     )
-                    Button(onClick = onAddAppClick) {
+                    Button(
+                        onClick = onAddAppClick,
+                        colors = notchPrimaryButtonColors()
+                    ) {
                         Icon(Icons.Rounded.Add, contentDescription = null)
                         Spacer(modifier = Modifier.padding(horizontal = 3.dp))
                         Text(stringResource(R.string.drawer_add_app))
@@ -181,7 +197,8 @@ fun DrawerConfigScreen(
                                 Text(
                                     text = appLabel,
                                     style = MaterialTheme.typography.bodyLarge,
-                                    fontWeight = FontWeight.Medium
+                                    fontWeight = FontWeight.Medium,
+                                    color = MaterialTheme.colorScheme.onSurface
                                 )
                                 Text(
                                     text = pkg,
@@ -198,7 +215,15 @@ fun DrawerConfigScreen(
                                     onUpdateConfig(config.copy(packages = mutable))
                                 }
                             ) {
-                                Icon(Icons.Rounded.ArrowUpward, contentDescription = null)
+                                Icon(
+                                    imageVector = Icons.Rounded.ArrowUpward,
+                                    contentDescription = null,
+                                    tint = if (index > 0) {
+                                        MaterialTheme.colorScheme.onSurface
+                                    } else {
+                                        MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f)
+                                    }
+                                )
                             }
                             IconButton(
                                 enabled = index < config.packages.lastIndex,
@@ -209,7 +234,15 @@ fun DrawerConfigScreen(
                                     onUpdateConfig(config.copy(packages = mutable))
                                 }
                             ) {
-                                Icon(Icons.Rounded.ArrowDownward, contentDescription = null)
+                                Icon(
+                                    imageVector = Icons.Rounded.ArrowDownward,
+                                    contentDescription = null,
+                                    tint = if (index < config.packages.lastIndex) {
+                                        MaterialTheme.colorScheme.onSurface
+                                    } else {
+                                        MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f)
+                                    }
+                                )
                             }
                             IconButton(
                                 onClick = {
@@ -218,7 +251,11 @@ fun DrawerConfigScreen(
                                     onUpdateConfig(config.copy(packages = mutable))
                                 }
                             ) {
-                                Icon(Icons.Rounded.Delete, contentDescription = null)
+                                Icon(
+                                    imageVector = Icons.Rounded.Delete,
+                                    contentDescription = null,
+                                    tint = StatusDangerRed
+                                )
                             }
                         }
                     }

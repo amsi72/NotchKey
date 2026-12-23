@@ -3,6 +3,7 @@ package com.notchkey.app.ui.home
 import android.content.Intent
 import android.provider.Settings
 import android.widget.Toast
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -25,13 +26,16 @@ import androidx.compose.material.icons.rounded.Security
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.MenuDefaults
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
@@ -62,6 +66,9 @@ import com.notchkey.app.service.NotchAccessibilityService
 import com.notchkey.app.ui.components.GestureActionCard
 import com.notchkey.app.ui.components.ServiceStatusHeader
 import com.notchkey.app.ui.theme.NotchCardSurface
+import com.notchkey.app.ui.theme.notchFilterChipColors
+import com.notchkey.app.ui.theme.notchOutlinedButtonColors
+import com.notchkey.app.ui.theme.notchRadioButtonColors
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -81,8 +88,14 @@ fun HomeScreen(
     var menuExpanded by remember { mutableStateOf(false) }
     var showLanguageDialog by remember { mutableStateOf(false) }
 
+    val menuItemColors = MenuDefaults.itemColors(
+        textColor = MaterialTheme.colorScheme.onSurface,
+        leadingIconColor = MaterialTheme.colorScheme.primary
+    )
+
     Scaffold(
         containerColor = Color.Transparent,
+        contentColor = MaterialTheme.colorScheme.onBackground,
         topBar = {
             TopAppBar(
                 title = {
@@ -102,11 +115,13 @@ fun HomeScreen(
                         }
                         DropdownMenu(
                             expanded = menuExpanded,
-                            onDismissRequest = { menuExpanded = false }
+                            onDismissRequest = { menuExpanded = false },
+                            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh
                         ) {
                             DropdownMenuItem(
                                 text = { Text(stringResource(R.string.menu_settings)) },
                                 leadingIcon = { Icon(Icons.Rounded.Settings, contentDescription = null) },
+                                colors = menuItemColors,
                                 onClick = {
                                     menuExpanded = false
                                     onOpenSettings()
@@ -115,6 +130,7 @@ fun HomeScreen(
                             DropdownMenuItem(
                                 text = { Text(stringResource(R.string.menu_permissions)) },
                                 leadingIcon = { Icon(Icons.Rounded.Security, contentDescription = null) },
+                                colors = menuItemColors,
                                 onClick = {
                                     menuExpanded = false
                                     onOpenPermissions()
@@ -123,6 +139,7 @@ fun HomeScreen(
                             DropdownMenuItem(
                                 text = { Text(stringResource(R.string.menu_backup)) },
                                 leadingIcon = { Icon(Icons.Rounded.Backup, contentDescription = null) },
+                                colors = menuItemColors,
                                 onClick = {
                                     menuExpanded = false
                                     onOpenSettings()
@@ -131,6 +148,7 @@ fun HomeScreen(
                             DropdownMenuItem(
                                 text = { Text(stringResource(R.string.menu_language)) },
                                 leadingIcon = { Icon(Icons.Rounded.Language, contentDescription = null) },
+                                colors = menuItemColors,
                                 onClick = {
                                     menuExpanded = false
                                     showLanguageDialog = true
@@ -146,6 +164,7 @@ fun HomeScreen(
                                         modifier = Modifier.size(22.dp)
                                     )
                                 },
+                                colors = menuItemColors,
                                 onClick = {
                                     menuExpanded = false
                                     onOpenSupport()
@@ -154,6 +173,7 @@ fun HomeScreen(
                             DropdownMenuItem(
                                 text = { Text(stringResource(R.string.menu_about)) },
                                 leadingIcon = { Icon(Icons.Rounded.Info, contentDescription = null) },
+                                colors = menuItemColors,
                                 onClick = {
                                     menuExpanded = false
                                     onOpenAbout()
@@ -205,9 +225,17 @@ fun HomeScreen(
                                 horizontalArrangement = Arrangement.spacedBy(8.dp)
                             ) {
                                 TouchAreaMode.entries.forEach { mode ->
+                                    val isSelected = settings.touchArea.mode == mode
                                     FilterChip(
-                                        selected = settings.touchArea.mode == mode,
+                                        selected = isSelected,
                                         onClick = { onSelectTouchMode(mode) },
+                                        colors = notchFilterChipColors(),
+                                        border = FilterChipDefaults.filterChipBorder(
+                                            enabled = true,
+                                            selected = isSelected,
+                                            borderColor = MaterialTheme.colorScheme.outline,
+                                            selectedBorderColor = MaterialTheme.colorScheme.primary
+                                        ),
                                         label = {
                                             Text(
                                                 text = stringResource(mode.labelRes),
@@ -222,11 +250,14 @@ fun HomeScreen(
 
                         OutlinedButton(
                             onClick = onOpenCalibrate,
+                            colors = notchOutlinedButtonColors(),
+                            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
                             modifier = Modifier.fillMaxWidth()
                         ) {
                             Icon(
                                 imageVector = Icons.Rounded.Tune,
                                 contentDescription = null,
+                                tint = MaterialTheme.colorScheme.primary,
                                 modifier = Modifier.size(18.dp)
                             )
                             Spacer(modifier = Modifier.size(8.dp))
@@ -300,7 +331,15 @@ fun HomeScreen(
         )
         AlertDialog(
             onDismissRequest = { showLanguageDialog = false },
-            title = { Text(stringResource(R.string.language_title)) },
+            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+            titleContentColor = MaterialTheme.colorScheme.onSurface,
+            textContentColor = MaterialTheme.colorScheme.onSurface,
+            title = {
+                Text(
+                    text = stringResource(R.string.language_title),
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+            },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     options.forEach { (code, labelRes) ->
@@ -310,6 +349,7 @@ fun HomeScreen(
                         ) {
                             RadioButton(
                                 selected = settings.languageCode == code,
+                                colors = notchRadioButtonColors(),
                                 onClick = {
                                     showLanguageDialog = false
                                     onChangeLanguage(code)
@@ -317,6 +357,7 @@ fun HomeScreen(
                             )
                             Text(
                                 text = stringResource(labelRes),
+                                color = MaterialTheme.colorScheme.onSurface,
                                 modifier = Modifier.padding(start = 8.dp)
                             )
                         }
@@ -324,7 +365,12 @@ fun HomeScreen(
                 }
             },
             confirmButton = {
-                TextButton(onClick = { showLanguageDialog = false }) {
+                TextButton(
+                    onClick = { showLanguageDialog = false },
+                    colors = ButtonDefaults.textButtonColors(
+                        contentColor = MaterialTheme.colorScheme.primary
+                    )
+                ) {
                     Text(stringResource(R.string.close))
                 }
             }
