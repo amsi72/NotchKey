@@ -7,8 +7,10 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
@@ -31,15 +33,15 @@ fun NotchCardSurface(
         AppThemeMode.LIQUID_GLASS -> {
             val glassBrush = Brush.linearGradient(
                 colors = listOf(
-                    Color(0xA6152238),
-                    Color(0x850F172A)
+                    Color(0xC8152238),
+                    Color(0xB30F172A)
                 )
             )
             val specularBorder = Brush.linearGradient(
                 colors = listOf(
-                    Color(0xAA93C5FD),
-                    Color(0x443B82F6),
-                    Color(0x886366F1)
+                    Color(0xCC93C5FD),
+                    Color(0x663B82F6),
+                    Color(0xAA6366F1)
                 )
             )
             modifier
@@ -57,7 +59,7 @@ fun NotchCardSurface(
             modifier
                 .clip(shape)
                 .background(MaterialTheme.colorScheme.surface, shape)
-                .border(BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.45f)), shape)
+                .border(BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.55f)), shape)
         }
     }
 
@@ -67,5 +69,7 @@ fun NotchCardSurface(
         containerModifier
     }
 
-    Box(modifier = finalModifier, content = content)
+    CompositionLocalProvider(LocalContentColor provides MaterialTheme.colorScheme.onSurface) {
+        Box(modifier = finalModifier, content = content)
+    }
 }
