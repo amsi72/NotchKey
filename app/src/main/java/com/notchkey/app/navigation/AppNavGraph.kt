@@ -205,10 +205,13 @@ fun AppNavGraph(
             arguments = listOf(navArgument("target") { type = NavType.StringType })
         ) { backStackEntry ->
             val target = backStackEntry.arguments?.getString("target").orEmpty()
+            val isDrawerTarget = target == "drawer"
             AppSelectorScreen(
+                multiSelect = isDrawerTarget,
+                initialSelectedPackages = if (isDrawerTarget) settings.drawerConfig.packages else emptyList(),
                 onAppSelected = { packageName ->
                     scope.launch {
-                        if (target == "drawer") {
+                        if (isDrawerTarget) {
                             val current = settings.drawerConfig.packages.toMutableList()
                             if (!current.contains(packageName)) {
                                 current.add(packageName)
@@ -222,6 +225,14 @@ fun AppNavGraph(
                                 extraValue = packageName
                             )
                         }
+                    }
+                    navController.popBackStack()
+                },
+                onMultipleAppsSelected = { packages ->
+                    scope.launch {
+                        settingsStore.updateDrawerConfig(
+                            settings.drawerConfig.copy(packages = packages.distinct())
+                        )
                     }
                     navController.popBackStack()
                 },

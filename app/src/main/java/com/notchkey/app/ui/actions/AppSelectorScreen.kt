@@ -6,17 +6,23 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Search
+import androidx.compose.material3.Button
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -35,18 +41,34 @@ import com.notchkey.app.R
 import com.notchkey.app.data.model.DrawerAppItem
 import com.notchkey.app.ui.components.NotchBackTopBar
 import com.notchkey.app.ui.theme.NotchCardSurface
+import com.notchkey.app.ui.theme.notchCheckboxColors
 import com.notchkey.app.ui.theme.notchOutlinedTextFieldColors
+import com.notchkey.app.ui.theme.notchPrimaryButtonColors
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 @Composable
 fun AppSelectorScreen(
     onAppSelected: (String) -> Unit,
-    onBack: () -> Unit
+    onBack: () -> Unit,
+    multiSelect: Boolean = false,
+    initialSelectedPackages: List<String> = emptyList(),
+    onMultipleAppsSelected: (List<String>) -> Unit = {}
 ) {
     val context = LocalContext.current
     var query by remember { mutableStateOf("") }
     var apps by remember { mutableStateOf<List<DrawerAppItem>>(emptyList()) }
+    var selectedPackages by remember(initialSelectedPackages) {
+        mutableStateOf(initialSelectedPackages.distinct())
+    }
+
+    val toggleSelection: (String) -> Unit = { packageName ->
+        selectedPackages = if (selectedPackages.contains(packageName)) {
+            selectedPackages.filterNot { it == packageName }
+        } else {
+            selectedPackages + packageName
+        }
+    }
 
     LaunchedEffect(Unit) {
         apps = withContext(Dispatchers.IO) {
@@ -77,9 +99,37 @@ fun AppSelectorScreen(
         contentColor = MaterialTheme.colorScheme.onBackground,
         topBar = {
             NotchBackTopBar(
-                title = stringResource(R.string.app_selector_title),
+                title = stringResource(
+                    if (multiSelect) R.string.app_selector_multi_title else R.string.app_selector_title
+                ),
                 onBack = onBack
             )
+        },
+        bottomBar = {
+            if (multiSelect) {
+                Surface(
+                    color = Color.Transparent,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .navigationBarsPadding()
+                ) {
+                    Button(
+                        onClick = { onMultipleAppsSelected(selectedPackages) },
+                        colors = notchPrimaryButtonColors(),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 16.dp, vertical = 12.dp)
+                    ) {
+                        Text(
+                            text = stringResource(
+                                R.string.app_selector_confirm_count,
+                                selectedPackages.size
+                            ),
+                            fontWeight = FontWeight.SemiBold
+                        )
+                    }
+                }
+            }
         }
     ) { innerPadding ->
         Column(
@@ -117,9 +167,16 @@ fun AppSelectorScreen(
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 items(filtered, key = { it.packageName }) { app ->
+                    val isSelected = multiSelect && selectedPackages.contains(app.packageName)
                     NotchCardSurface(
                         modifier = Modifier.fillMaxWidth(),
-                        onClick = { onAppSelected(app.packageName) }
+                        onClick = {
+                            if (multiSelect) {
+                                toggleSelection(app.packageName)
+                            } else {
+                                onAppSelected(app.packageName)
+                            }
+                        }
                     ) {
                         Row(
                             modifier = Modifier
@@ -138,6 +195,14 @@ fun AppSelectorScreen(
                                     text = app.packageName,
                                     style = MaterialTheme.typography.bodyMedium,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                            if (multiSelect) {
+                                Spacer(modifier = Modifier.width(8.dp))
+                                Checkbox(
+                                    checked = isSelected,
+                                    onCheckedChange = { toggleSelection(app.packageName) },
+                                    colors = notchCheckboxColors()
                                 )
                             }
                         }

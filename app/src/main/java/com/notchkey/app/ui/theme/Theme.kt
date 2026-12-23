@@ -2,6 +2,8 @@ package com.notchkey.app.ui.theme
 
 import androidx.compose.material3.ButtonColors
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.CheckboxColors
+import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
@@ -176,6 +178,13 @@ fun notchSwitchColors(): SwitchColors = SwitchDefaults.colors(
 fun notchRadioButtonColors(): RadioButtonColors = RadioButtonDefaults.colors(
     selectedColor = MaterialTheme.colorScheme.primary,
     unselectedColor = MaterialTheme.colorScheme.onSurfaceVariant
+)
+
+@Composable
+fun notchCheckboxColors(): CheckboxColors = CheckboxDefaults.colors(
+    checkedColor = MaterialTheme.colorScheme.primary,
+    uncheckedColor = MaterialTheme.colorScheme.onSurfaceVariant,
+    checkmarkColor = MaterialTheme.colorScheme.onPrimary
 )
 
 @Composable
