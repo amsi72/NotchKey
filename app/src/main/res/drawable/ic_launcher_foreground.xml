@@ -1,0 +1,41 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Pequena porcao superior da tela em gradiente Azul Indigo / Eletrico -->
+    <path android:pathData="M18,22 Q18,18 22,18 L86,18 Q90,18 90,22 L90,90 L18,90 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="90"
+                android:endY="90"
+                android:startX="18"
+                android:startY="18"
+                android:type="linear">
+                <item android:color="#3B82F6" android:offset="0.0" />
+                <item android:color="#4F46E5" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Borda superior preta e recorte em gota (waterdrop notch) -->
+    <path
+        android:fillColor="#070A10"
+        android:pathData="M14,14 L94,14 L94,30 L74,30 C67,30 65,46 54,46 C43,46 41,30 34,30 L14,30 Z" />
+    <!-- Anel luminoso azul eletrico ao redor da gota/lente -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M54,24 A11,11 0 1,0 54,46 A11,11 0 1,0 54,24 Z"
+        android:strokeColor="#60A5FA"
+        android:strokeWidth="2.4" />
+    <!-- Lente da camera no centro -->
+    <path
+        android:fillColor="#111827"
+        android:pathData="M54,27 A8,8 0 1,0 54,43 A8,8 0 1,0 54,27 Z" />
+    <path
+        android:fillColor="#1E3A8A"
+        android:pathData="M54,30 A5,5 0 1,0 54,40 A5,5 0 1,0 54,30 Z" />
+    <path
+        android:fillColor="#93C5FD"
+        android:pathData="M56.5,32 A1.8,1.8 0 1,0 56.5,35.6 A1.8,1.8 0 1,0 56.5,32 Z" />
+</vector>

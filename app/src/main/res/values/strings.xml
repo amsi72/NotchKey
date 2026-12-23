@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NotchKey</string>
+    <string name="accessibility_service_label">NotchKey — Gestos no Entalhe</string>
+    <string name="accessibility_service_description">Transforma o recorte da câmera ou a barra de status em um botão de atalhos por gestos. 100%% offline e sem coleta de dados.</string>
+
+    <!-- Menu e Navegacao -->
+    <string name="menu_settings">Configurações</string>
+    <string name="menu_permissions">Permissões</string>
+    <string name="menu_backup">Backup e restauração</string>
+    <string name="menu_language">Alterar idioma</string>
+    <string name="menu_support">Apoiar o projeto</string>
+    <string name="menu_about">Sobre</string>
+    <string name="menu_licenses">Licenças de código aberto</string>
+    <string name="back">Voltar</string>
+    <string name="close">Fechar</string>
+    <string name="save">Salvar</string>
+    <string name="cancel">Cancelar</string>
+    <string name="reset">Restaurar padrão</string>
+    <string name="test_action">Testar</string>
+    <string name="configure">Configurar</string>
+    <string name="search_placeholder">Buscar…</string>
+
+    <!-- Home -->
+    <string name="service_active">Serviço ativo</string>
+    <string name="service_inactive">Serviço inativo</string>
+    <string name="service_active_desc">Gestos prontos na área configurada</string>
+    <string name="service_inactive_desc">Ative a Acessibilidade para reconhecer gestos</string>
+    <string name="enable_service">Ativar</string>
+    <string name="touch_mode_title">Área tocável</string>
+    <string name="mode_notch">Entalhe</string>
+    <string name="mode_touch_bar">Touch Bar</string>
+    <string name="mode_virtual_hole">Orifício Virtual</string>
+    <string name="calibrate_touch_area">Calibrar área tocável</string>
+    <string name="gestures_section_title">Gestos configuráveis</string>
+
+    <!-- 5 Gestos -->
+    <string name="gesture_single_tap">Toque único</string>
+    <string name="gesture_long_press">Toque longo</string>
+    <string name="gesture_double_tap">Clique duplo</string>
+    <string name="gesture_swipe_rtl">Deslizar direita → esquerda</string>
+    <string name="gesture_swipe_ltr">Deslizar esquerda → direita</string>
+
+    <!-- Categorias de Acoes -->
+    <string name="cat_all">Todas</string>
+    <string name="cat_default">Padrão</string>
+    <string name="cat_exclusive">Exclusivo</string>
+    <string name="cat_actions">Ações</string>
+    <string name="cat_communication">Comunicação</string>
+    <string name="cat_access">Acesso</string>
+    <string name="cat_modes">Modos</string>
+    <string name="cat_tools">Ferramentas</string>
+    <string name="cat_media">Mídia</string>
+    <string name="cat_system">Sistema</string>
+
+    <!-- Acoes -->
+    <string name="action_none">Nada</string>
+    <string name="action_none_desc">Desativa este gesto</string>
+    <string name="action_scroll_top">Rolar até o topo</string>
+    <string name="action_scroll_top_desc">Volta rapidamente ao início de listas e feeds</string>
+    <string name="action_mini_drawer">Gaveta de apps minimizada</string>
+    <string name="action_mini_drawer_desc">Abre um dock flutuante sob o recorte com seus apps favoritos</string>
+    <string name="action_automation">Acionar tarefa automatizada</string>
+    <string name="action_automation_desc">Envia Intent ou Broadcast para Tasker, MacroDroid ou Automate</string>
+    <string name="action_screenshot">Captura de tela</string>
+    <string name="action_screenshot_desc">Tira um print instantâneo (Android 9+)</string>
+    <string name="action_flashlight">Alternar lanterna</string>
+    <string name="action_flashlight_desc">Liga ou desliga o flash traseiro</string>
+    <string name="action_power_menu">Menu de energia</string>
+    <string name="action_power_menu_desc">Exibe as opções de desligar e reiniciar</string>
+    <string name="action_quick_dial">Discagem rápida</string>
+    <string name="action_quick_dial_desc">Liga para um número, emergência ou código USSD</string>
+    <string name="action_new_sms">Novo SMS</string>
+    <string name="action_new_sms_desc">Abre o aplicativo padrão de mensagens</string>
+    <string name="action_open_camera">Abrir câmera</string>
+    <string name="action_open_camera_desc">Abre a câmera imediatamente</string>
+    <string name="action_recents">Aplicativos recentes</string>
+    <string name="action_recents_desc">Abre a tela de alternância de apps</string>
+    <string name="action_open_app">Abrir aplicativo</string>
+    <string name="action_open_app_desc">Abre um aplicativo específico escolhido por você</string>
+    <string name="action_auto_rotate">Rotação automática</string>
+    <string name="action_auto_rotate_desc">Alterna a rotação automática da tela</string>
+    <string name="action_dnd">Não Incomodar</string>
+    <string name="action_dnd_desc">Ativa ou desativa o modo Não Incomodar</string>
+    <string name="action_qr_scanner">Leitor de QR Code</string>
+    <string name="action_qr_scanner_desc">Leitura instantânea 100%% offline pela câmera</string>
+    <string name="action_open_url">Abrir site favorito</string>
+    <string name="action_open_url_desc">Abre um endereço web no navegador padrão</string>
+    <string name="action_media_play_pause">Reproduzir / pausar mídia</string>
+    <string name="action_media_play_pause_desc">Controla música, podcasts e vídeos</string>
+    <string name="action_media_next">Próxima faixa</string>
+    <string name="action_media_next_desc">Avança para a próxima música ou episódio</string>
+    <string name="action_media_prev">Faixa anterior</string>
+    <string name="action_media_prev_desc">Volta para a faixa anterior</string>
+    <string name="action_brightness_toggle">Alternar brilho</string>
+    <string name="action_brightness_toggle_desc">Alterna entre dois níveis personalizados de brilho</string>
+    <string name="action_sound_mute">Alternar som / mudo</string>
+    <string name="action_sound_mute_desc">Alterna entre toque normal e modo silencioso</string>
+    <string name="action_sound_vibrate">Alternar som / vibrar</string>
+    <string name="action_sound_vibrate_desc">Alterna entre toque normal e vibração</string>
+    <string name="action_lock_screen">Bloquear / desligar tela</string>
+    <string name="action_lock_screen_desc">Bloqueia o aparelho imediatamente (Android 9+)</string>
+
+    <!-- Seletor e Configuracoes de Acoes -->
+    <string name="action_picker_title">Escolher ação</string>
+    <string name="app_selector_title">Selecionar aplicativo</string>
+    <string name="drawer_config_title">Gaveta minimizada</string>
+    <string name="drawer_selected_apps">Apps selecionados (%1$d)</string>
+    <string name="drawer_icon_size">Tamanho dos ícones: %1$d dp</string>
+    <string name="drawer_icon_pack">Pacote de ícones</string>
+    <string name="drawer_icon_pack_system">Padrão do sistema</string>
+    <string name="drawer_add_app">Adicionar app</string>
+    <string name="drawer_empty_hint">Adicione seus apps favoritos para acesso rápido sob o recorte.</string>
+    <string name="quick_dial_title">Configurar discagem rápida</string>
+    <string name="quick_dial_hint">Número ou código USSD (ex.: *#06#)</string>
+    <string name="url_config_title">Configurar site favorito</string>
+    <string name="url_config_hint">https://exemplo.com</string>
+    <string name="automation_title">Tarefa automatizada</string>
+    <string name="automation_desc">Configure uma ação de Broadcast ou pacote compatível com Tasker, MacroDroid ou Automate.</string>
+    <string name="automation_action_hint">Ação do Broadcast (ex.: com.notchkey.TRIGGER)</string>
+    <string name="automation_package_hint">Pacote de destino (opcional)</string>
+    <string name="brightness_title">Níveis de brilho</string>
+    <string name="brightness_low">Brilho baixo: %1$d%%</string>
+    <string name="brightness_high">Brilho alto: %1$d%%</string>
+
+    <!-- Calibracao -->
+    <string name="calibrate_title">Calibrar área tocável</string>
+    <string name="calibrate_presets">Predefinições rápidas</string>
+    <string name="preset_waterdrop">Gota</string>
+    <string name="preset_punch_hole">Orifício</string>
+    <string name="preset_pill">Pílula</string>
+    <string name="preset_touch_bar">Touch Bar</string>
+    <string name="preset_virtual">Virtual</string>
+    <string name="calibrate_pos_x">Posição horizontal (X): %1$d px</string>
+    <string name="calibrate_pos_y">Posição vertical (Y): %1$d px</string>
+    <string name="calibrate_width">Largura: %1$d dp</string>
+    <string name="calibrate_height">Altura: %1$d dp</string>
+    <string name="calibrate_highlight">Mostrar destaque visual no overlay</string>
+    <string name="calibrate_hint">O destaque azul elétrico é exibido em tempo real sobre a área tocável enquanto você ajusta.</string>
+
+    <!-- Configuracoes -->
+    <string name="settings_title">Configurações</string>
+    <string name="settings_appearance">Aparência</string>
+    <string name="settings_theme">Tema do aplicativo</string>
+    <string name="theme_dark">Escuro (Azul Índigo)</string>
+    <string name="theme_light">Claro</string>
+    <string name="theme_amoled">AMOLED (Preto Puro)</string>
+    <string name="theme_liquid_glass">Liquid Glass</string>
+    <string name="settings_behavior">Comportamento e proteções</string>
+    <string name="settings_haptic">Feedback háptico</string>
+    <string name="settings_haptic_desc">Vibrar suavemente ao reconhecer um gesto</string>
+    <string name="settings_pause_landscape">Pausar em modo paisagem</string>
+    <string name="settings_pause_landscape_desc">Evita toques acidentais em vídeos e jogos</string>
+    <string name="settings_pocket_mode">Modo de bolso</string>
+    <string name="settings_pocket_mode_desc">Ignora gestos enquanto a tela estiver bloqueada</string>
+    <string name="settings_backup_section">Backup local</string>
+    <string name="backup_export">Exportar configurações (JSON)</string>
+    <string name="backup_import">Importar configurações (JSON)</string>
+    <string name="backup_exported">Backup salvo com sucesso</string>
+    <string name="backup_imported">Configurações restauradas com sucesso</string>
+    <string name="backup_error">Não foi possível processar o arquivo de backup</string>
+
+    <!-- Idioma -->
+    <string name="language_title">Alterar idioma</string>
+    <string name="lang_pt">Português (Brasil)</string>
+    <string name="lang_en">English</string>
+    <string name="lang_es">Español</string>
+
+    <!-- Permissoes -->
+    <string name="permissions_title">Permissões e privacidade</string>
+    <string name="permissions_privacy_note">O NotchKey funciona 100%% localmente no seu dispositivo. Nenhum dado pessoal, toque ou conteúdo de tela é coletado ou enviado a servidores.</string>
+    <string name="perm_accessibility">Serviço de Acessibilidade</string>
+    <string name="perm_accessibility_desc">Necessário para reconhecer gestos no entalhe e executar ações globais.</string>
+    <string name="perm_write_settings">Modificar configurações do sistema</string>
+    <string name="perm_write_settings_desc">Usado para alternar brilho e rotação automática.</string>
+    <string name="perm_dnd">Acesso ao Não Incomodar</string>
+    <string name="perm_dnd_desc">Usado para alternar modo silencioso e Não Incomodar.</string>
+    <string name="perm_camera">Câmera</string>
+    <string name="perm_camera_desc">Usado apenas pelo leitor de QR Code offline.</string>
+    <string name="perm_granted">Concedida</string>
+    <string name="perm_pending">Pendente</string>
+    <string name="perm_open_settings">Configurar</string>
+
+    <!-- QR Scanner -->
+    <string name="qr_title">Leitor de QR Code</string>
+    <string name="qr_hint">Aponte a câmera para o código QR</string>
+    <string name="qr_result_title">Código detectado</string>
+    <string name="qr_open_link">Abrir link</string>
+    <string name="qr_copy">Copiar</string>
+    <string name="qr_share">Compartilhar</string>
+    <string name="qr_scan_again">Ler outro</string>
+    <string name="qr_copied">Conteúdo copiado</string>
+    <string name="qr_camera_permission">Permita o acesso à câmera para ler códigos QR.</string>
+
+    <!-- Avisos de Execucao -->
+    <string name="toast_api28_required">Este recurso exige Android 9 ou superior.</string>
+    <string name="toast_write_settings_required">Permita modificar configurações do sistema para usar esta ação.</string>
+    <string name="toast_dnd_required">Conceda acesso ao Não Incomodar para usar esta ação.</string>
+    <string name="toast_no_flash">Flash da câmera indisponível neste aparelho.</string>
+    <string name="toast_action_not_configured">Configure esta ação primeiro no NotchKey.</string>
+    <string name="toast_automation_sent">Tarefa de automação disparada.</string>
+
+    <!-- Apoiar o Projeto -->
+    <string name="support_title">Apoiar o NotchKey</string>
+    <string name="support_hero_title">Apoie o NotchKey</string>
+    <string name="support_hero_subtitle">Se o NotchKey ajuda no seu dia a dia, apoie o projeto pelo Pix ou pelo Mercado Pago.</string>
+    <string name="support_pix_title">Pix (Transferência)</string>
+    <string name="support_pix_key_label">Chave Pix (Aleatória):</string>
+    <string name="support_pix_copy_btn">Copiar chave Pix</string>
+    <string name="support_pix_copied_btn">Chave Pix copiada!</string>
+    <string name="support_pix_copied_toast">Chave Pix copiada</string>
+    <string name="support_mp_title">Mercado Pago</string>
+    <string name="support_mp_desc">Contribua de forma rápida por link de pagamento (Pix, cartão ou saldo).</string>
+    <string name="support_mp_btn">Contribuir via Mercado Pago</string>
+    <string name="support_footer">Obrigado por ajudar a manter o NotchKey gratuito e sem anúncios!</string>
+
+    <!-- Sobre -->
+    <string name="about_title">Sobre</string>
+    <string name="about_version_format">Versão v%1$s (%2$d)</string>
+    <string name="about_github">GitHub</string>
+    <string name="about_feedback">Enviar sugestão ou erro</string>
+    <string name="about_privacy">Política de privacidade</string>
+    <string name="about_auto_update">Verificação automática</string>
+    <string name="about_check_update">Verificar atualização</string>
+    <string name="about_version_history">Histórico de Versões</string>
+    <string name="about_changelog">v1.0 (1) — Lançamento inicial:\n• 5 gestos configuráveis no entalhe, Touch Bar ou orifício virtual.\n• Calibração visual em tempo real com suporte a dobráveis.\n• Catálogo completo de ações, gaveta minimizada com Icon Packs, automação e leitor de QR Code offline.\n• 4 temas (Escuro, Claro, AMOLED e Liquid Glass) e suporte a PT, EN e ES.\n• 100%% gratuito, sem anúncios e sem telemetria.</string>
+    <string name="about_made_with">Feito com ❤️ para a comunidade por</string>
+    <string name="about_developer">AMSI72</string>
+    <string name="about_copyright">© 2026 Amsi72.</string>
+    <string name="about_rights">Todos os direitos reservados.</string>
+
+    <!-- Atualizacao Interna -->
+    <string name="update_checking">Verificando atualizações…</string>
+    <string name="update_up_to_date">Você já está na versão mais recente.</string>
+    <string name="update_available_title">Nova versão disponível (%1$s)</string>
+    <string name="update_download_install">Baixar e instalar</string>
+    <string name="update_open_release">Abrir no GitHub</string>
+    <string name="update_downloading">Baixando atualização…</string>
+    <string name="update_install_started">Instalação iniciada…</string>
+    <string name="update_error">Não foi possível verificar atualizações agora.</string>
+    <string name="update_install_permission">Permita instalar apps desta fonte para atualizar o NotchKey internamente.</string>
+</resources>
