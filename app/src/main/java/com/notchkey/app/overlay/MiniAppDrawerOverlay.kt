@@ -41,7 +41,7 @@ class MiniAppDrawerOverlay(private val context: Context) {
         val density = context.resources.displayMetrics.density
         val padH = (14 * density).toInt()
         val padV = (10 * density).toInt()
-        val topMargin = (46 * density).toInt()
+        val dockTopMargin = (46 * density).toInt()
         val iconPx = (config.iconSizeDp.coerceIn(32, 64) * density).toInt()
 
         val backdrop = FrameLayout(context).apply {
@@ -128,7 +128,7 @@ class MiniAppDrawerOverlay(private val context: Context) {
             FrameLayout.LayoutParams.WRAP_CONTENT
         ).apply {
             gravity = Gravity.TOP or Gravity.CENTER_HORIZONTAL
-            topMargin = topMargin
+            topMargin = dockTopMargin
             marginStart = (16 * density).toInt()
             marginEnd = (16 * density).toInt()
         }
