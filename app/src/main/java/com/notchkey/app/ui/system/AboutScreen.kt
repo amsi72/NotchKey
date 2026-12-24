@@ -2,7 +2,6 @@ package com.notchkey.app.ui.system
 
 import android.content.Intent
 import android.net.Uri
-import android.provider.Settings
 import android.widget.Toast
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.Image
@@ -316,49 +315,14 @@ fun AboutScreen(
                 Button(
                     colors = notchPrimaryButtonColors(),
                     onClick = {
-                        val apkUrl = release.downloadUrl
+                        val targetUrl = release.downloadUrl?.takeIf { it.isNotBlank() } ?: release.releasePageUrl
                         availableRelease = null
-                        if (apkUrl.isNullOrBlank()) {
-                            runCatching {
-                                context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(release.releasePageUrl)))
-                            }
-                            return@Button
-                        }
-                        if (!context.packageManager.canRequestPackageInstalls()) {
-                            Toast.makeText(
-                                context,
-                                context.getString(R.string.update_install_permission),
-                                Toast.LENGTH_LONG
-                            ).show()
-                            val permIntent = Intent(
-                                Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
-                                Uri.parse("package:${context.packageName}")
-                            )
-                            runCatching { context.startActivity(permIntent) }
-                            return@Button
-                        }
-                        Toast.makeText(
-                            context,
-                            context.getString(R.string.update_downloading),
-                            Toast.LENGTH_SHORT
-                        ).show()
-                        scope.launch {
-                            val ok = updateChecker.downloadAndInstallApk(apkUrl)
-                            if (ok) {
-                                Toast.makeText(
-                                    context,
-                                    context.getString(R.string.update_install_started),
-                                    Toast.LENGTH_SHORT
-                                ).show()
-                            } else {
-                                runCatching {
-                                    context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(release.releasePageUrl)))
-                                }
-                            }
+                        runCatching {
+                            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(targetUrl)))
                         }
                     }
                 ) {
-                    Text(stringResource(R.string.update_download_install))
+                    Text(stringResource(R.string.update_open_release))
                 }
             },
             dismissButton = {
@@ -366,15 +330,9 @@ fun AboutScreen(
                     colors = ButtonDefaults.textButtonColors(
                         contentColor = MaterialTheme.colorScheme.primary
                     ),
-                    onClick = {
-                        val url = release.releasePageUrl
-                        availableRelease = null
-                        runCatching {
-                            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
-                        }
-                    }
+                    onClick = { availableRelease = null }
                 ) {
-                    Text(stringResource(R.string.update_open_release))
+                    Text(stringResource(R.string.close))
                 }
             }
         )

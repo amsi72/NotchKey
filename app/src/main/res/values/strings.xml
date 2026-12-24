@@ -225,7 +225,7 @@
     <string name="about_auto_update">Verificação automática</string>
     <string name="about_check_update">Verificar atualização</string>
     <string name="about_version_history">Histórico de Versões</string>
-    <string name="about_changelog">v1.0 (10) — Redução de permissões e remoção de leitura de tela/eventos de acessibilidade para evitar falsos positivos em apps bancários.\nv1.0 (9) — Seleção múltipla de aplicativos na gaveta minimizada.\nv1.0 (8) — Correção de contraste, cores de textos, botões, chips, campos e menus em todos os 4 temas.\nv1.0 — Gestos no entalhe, calibração, gaveta minimizada, QR offline e 4 temas (PT/EN/ES).</string>
+    <string name="about_changelog">v1.0 (11) — Remoção de REQUEST_INSTALL_PACKAGES e canPerformGestures para máxima compatibilidade com apps bancários.\nv1.0 (10) — Redução de permissões e remoção de leitura de tela/eventos de acessibilidade para evitar falsos positivos em apps bancários.\nv1.0 (9) — Seleção múltipla de aplicativos na gaveta minimizada.\nv1.0 (8) — Correção de contraste, cores de textos, botões, chips, campos e menus em todos os 4 temas.\nv1.0 — Gestos no entalhe, calibração, gaveta minimizada, QR offline e 4 temas (PT/EN/ES).</string>
     <string name="about_made_with">Feito com ❤️ para a comunidade por</string>
     <string name="about_developer">AMSI72</string>
     <string name="about_copyright">© 2026 Amsi72.</string>
